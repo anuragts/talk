@@ -1,0 +1,5 @@
+{
+  "name": "@talk/claude-mcp",
+  "private": true,
+  "type": "module"
+}

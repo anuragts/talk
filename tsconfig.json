@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@talk/protocol/*": [
+        "packages/protocol/*"
+      ],
+      "@talk/storage/*": [
+        "packages/storage/*"
+      ],
+      "@talk/client/*": [
+        "packages/client/*"
+      ],
+      "@talk/peer-mcp/*": [
+        "adapters/peer-mcp/*"
+      ]
+    },
+    "types": [
+      "bun-types"
+    ]
+  }
+}

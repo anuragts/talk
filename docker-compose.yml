@@ -1,0 +1,17 @@
+services:
+  talk-broker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      TALK_HOST: ${TALK_HOST:-0.0.0.0}
+      TALK_PORT: ${TALK_PORT:-7899}
+      TALK_DB: ${TALK_DB:-/data/talk.db}
+    ports:
+      - "${TALK_PORT:-7899}:${TALK_PORT:-7899}"
+    volumes:
+      - talk-data:/data
+    restart: unless-stopped
+
+volumes:
+  talk-data:
