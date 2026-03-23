@@ -19,6 +19,7 @@ function usage(): string {
     "  send-artifact --from <peer-id> --to <peer-id> --kind <kind> (--file <path> | --text <text>) [--title <title>] [--mime <mime>] [--thread <thread-id>]",
     "  handoff-status --id <handoff-id> --from <peer-id> --state <state> [--body <text>]",
     "  tail --peer <peer-id>",
+    "  team [init|validate-config|doctor]",
     "  doctor",
     "  kill-broker",
   ].join("\n");
@@ -261,6 +262,16 @@ async function main() {
         process.exitCode = 1;
       }
       break;
+    }
+    case "team": {
+      const subprocess = Bun.spawn(["bun", "run", "apps/team-ui/src/index.ts", ...rest], {
+        cwd: process.cwd(),
+        stdin: "inherit",
+        stdout: "inherit",
+        stderr: "inherit",
+      });
+      const code = await subprocess.exited;
+      process.exit(code);
     }
     case "kill-broker": {
       console.log(JSON.stringify(await client.killBroker(), null, 2));

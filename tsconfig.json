@@ -3,6 +3,7 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "jsx": "react-jsx",
     "allowImportingTsExtensions": true,
     "strict": true,
     "noEmit": true,
@@ -17,6 +18,18 @@
       ],
       "@talk/client/*": [
         "packages/client/*"
+      ],
+      "@talk/team-config/*": [
+        "packages/team-config/*"
+      ],
+      "@talk/run-store/*": [
+        "packages/run-store/*"
+      ],
+      "@talk/worker-adapters/*": [
+        "packages/worker-adapters/*"
+      ],
+      "@talk/orchestrator/*": [
+        "packages/orchestrator/*"
       ],
       "@talk/peer-mcp/*": [
         "adapters/peer-mcp/*"

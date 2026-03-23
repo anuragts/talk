@@ -2,6 +2,8 @@
 
 `talk` is a localhost broker and adapter toolkit for cross-provider coding assistant handoffs.
 
+It also includes `talk team`, a config-driven multi-agent orchestrator that can launch hidden Codex and Claude workers behind one terminal UI.
+
 Current reference workflow:
 
 - Codex writes logic
@@ -21,6 +23,7 @@ Current reference workflow:
 - `apps/broker`: HTTP broker backed by SQLite
 - `apps/cli`: CLI for peers, threads, inboxes, handoffs, and artifacts
 - `apps/codextalk`: Codex wrapper that configures `talk` MCP and prints inbound events
+- `apps/team-ui`: full-screen multi-agent orchestrator UI for `talk team`
 - `adapters/claude-mcp`: Claude Code MCP adapter
 - `adapters/codex-mcp`: Codex MCP adapter
 - `adapters/codex-local`: Codex local adapter shim
@@ -28,6 +31,10 @@ Current reference workflow:
 - `packages/protocol`: shared protocol types and validation helpers
 - `packages/storage`: SQLite persistence layer
 - `packages/client`: typed broker client
+- `packages/team-config`: `talk-config.json` and `AGENTS.md` loading/normalization
+- `packages/orchestrator`: leader planning, routing, and serialized execution runtime
+- `packages/worker-adapters`: hidden Codex/Claude subprocess adapters
+- `packages/run-store`: local run and transcript persistence under `.talk-team/`
 
 ## Requirements
 
@@ -101,6 +108,97 @@ Tail inbox events:
 
 ```bash
 bun run cli tail --peer <peer-id>
+```
+
+Launch the team orchestrator UI:
+
+```bash
+bun run team
+```
+
+Create a starter config:
+
+```bash
+bun run team init
+```
+
+Validate the discovered config:
+
+```bash
+bun run team validate-config
+```
+
+Run environment checks:
+
+```bash
+bun run team doctor
+```
+
+You can also reach the same entrypoint through the main CLI:
+
+```bash
+bun run cli team
+```
+
+## Team Orchestrator
+
+`talk team` is the new top-level multi-agent mode. It reads `talk-config.json` from the current project, optionally reads `AGENTS.md`, starts or connects to the broker, registers configured team members as local peers, and lets the configured leader plan and route work to hidden provider workers.
+
+Typical flow:
+
+1. Create `talk-config.json`
+2. Run `bun run team`
+3. Enter a goal like `Create a Python project with tests`
+4. The leader plans, assigns work, runs workers, and writes a transcript under `.talk-team/transcripts/`
+
+Starter `talk-config.json`:
+
+```json
+{
+  "version": 1,
+  "leader": "tech-lead",
+  "team": [
+    {
+      "name": "tech-lead",
+      "provider": "codex",
+      "model": "gpt-5.4-high",
+      "role": "leader",
+      "summary": "Plans, routes, validates, and synthesizes final output."
+    },
+    {
+      "name": "ui-specialist",
+      "provider": "claude-code",
+      "model": "sonnet-4.6",
+      "role": "ui"
+    },
+    {
+      "name": "logic-specialist",
+      "provider": "codex",
+      "model": "gpt-5.4-high",
+      "role": "logic"
+    }
+  ],
+  "routing": {
+    "ui": "ui-specialist",
+    "frontend": "ui-specialist",
+    "logic": "logic-specialist",
+    "backend": "logic-specialist",
+    "tests": "logic-specialist"
+  },
+  "defaults": {
+    "autoTest": true,
+    "writeStrategy": "serialized",
+    "maxConcurrentNonWriters": 3
+  },
+  "providers": {
+    "codex": {
+      "command": "codex"
+    },
+    "claude-code": {
+      "command": "claude"
+    }
+  }
+}
 ```
 
 ## Register peers

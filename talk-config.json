@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "leader": "tech-lead",
+  "team": [
+    {
+      "name": "tech-lead",
+      "provider": "codex",
+      "model": "gpt-5.4-high",
+      "role": "leader",
+      "summary": "Plans, routes, validates, and synthesizes final output."
+    },
+    {
+      "name": "ui-specialist",
+      "provider": "claude-code",
+      "model": "sonnet-4.6",
+      "role": "ui",
+      "summary": "UI polish, layout, and frontend implementation."
+    },
+    {
+      "name": "logic-specialist",
+      "provider": "codex",
+      "model": "gpt-5.4-high",
+      "role": "logic",
+      "summary": "Logic, tests, refactors, and backend implementation."
+    }
+  ],
+  "routing": {
+    "ui": "ui-specialist",
+    "frontend": "ui-specialist",
+    "logic": "logic-specialist",
+    "backend": "logic-specialist",
+    "tests": "logic-specialist"
+  },
+  "defaults": {
+    "autoTest": true,
+    "writeStrategy": "serialized",
+    "maxConcurrentNonWriters": 3
+  },
+  "providers": {
+    "codex": {
+      "command": "codex"
+    },
+    "claude-code": {
+      "command": "claude"
+    }
+  }
+}
